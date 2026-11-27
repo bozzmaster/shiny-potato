@@ -1,10 +1,10 @@
 :root {
-    --primary-text: #EBE6D9;
-    --secondary-text: #9bac9f;
-    --accent: #D4AF37;
-    --primary-bg: #0B0F0D;
-    --secondary-bg: #2A3A33;
-    --border-color: #3F5E4E;
+    --primary-text: #25463D;
+    --secondary-text: #627D75;
+    --accent: #8668A9;
+    --primary-bg: #EDF4EF;
+    --secondary-bg: #DCEBE5;
+    --border-color: #C3D8CE;
     --standard-gap: 40px;
     --page-margin: 3rem;
 }
@@ -94,39 +94,67 @@ nav {
     background: var(--secondary-bg);
     border-radius: 30px;
     margin-top: 1rem;
-    margin-left: 70px;
-    margin-right: 70px;
+    margin-inline: clamp(1rem, 5vw, 70px);
     text-align: center;
+    padding: 0.5rem 1rem;
 }
 
-@media (width >=740){
-    nav ul {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        list-style-type: none;
-        margin: 50px;
-        padding: 0px;
-    }
-}
-
-@media (width < 740){
-    nav ul {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        list-style-type: none;
-        margin: 50px;
-        padding: 0px;
-    }
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
 }
 
 
 nav ul li {
     display: inline-flex;
-    padding-left: 0px;
+    align-items: center;
+}
+
+#modeSwitch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--primary-bg);
+    color: var(--primary-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#modeSwitch::after {
+    content: "";
+    width: 2.6rem;
+    height: 1.4rem;
+    flex: none;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--secondary-bg);
+    background-image: radial-gradient(circle, var(--primary-text) 0.45rem, transparent 0.48rem);
+    background-repeat: no-repeat;
+    background-position: 0.3rem center;
+    background-size: 0.9rem 0.9rem;
+    transition: background-position 180ms ease;
+}
+
+#modeSwitch[aria-pressed="true"]::after {
+    background-position: calc(100% - 0.3rem) center;
+}
+
+#modeSwitch:hover {
+    border-color: var(--accent);
+}
+
+#modeSwitch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 nav ul li a {
