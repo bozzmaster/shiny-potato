@@ -323,6 +323,7 @@ h1, h2, h3 {
     color: inherit;
     font: inherit;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
@@ -354,6 +355,7 @@ h1, h2, h3 {
 .project-copy h3 {
     margin: 0 0 10px;
     font-size: 1.55rem;
+    text-decoration: none;
 }
 
 .project-card:hover .project-copy h3,
@@ -365,6 +367,10 @@ h1, h2, h3 {
     margin: 0;
     font-size: 0.96rem;
     line-height: 1.6;
+}
+
+.project-main-text {
+    text-decoration: none;
 }
 
 .project-arrow {
