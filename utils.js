@@ -72,4 +72,51 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    const projectDialog = document.getElementById("projectDialog");
+    if (projectDialog) {
+        const projectDialogTitle = document.getElementById("projectDialogTitle");
+        const projectDialogType = document.getElementById("projectDialogType");
+        const projectDialogDescription = document.getElementById("projectDialogDescription");
+        const projectDialogRole = document.getElementById("projectDialogRole");
+        const projectDialogScreenshot = document.getElementById("projectDialogScreenshot");
+        const screenshotPlaceholder = document.getElementById("projectScreenshotPlaceholder");
+        const projectDialogLink = document.getElementById("projectDialogLink");
+        const closeProjectDialog = projectDialog.querySelector(".project-dialog-close");
+        let lastProjectTrigger = null;
+
+        document.querySelectorAll(".project-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                lastProjectTrigger = card;
+                projectDialogTitle.textContent = card.querySelector("h3").textContent;
+                projectDialogType.textContent = card.querySelector(".project-type").textContent;
+                projectDialogDescription.textContent = card.querySelector(".project-copy > p:last-child").textContent;
+                projectDialogRole.textContent = card.dataset.projectRole || "Add your role for this game.";
+                projectDialogLink.href = card.dataset.projectUrl;
+
+                const screenshotUrl = card.dataset.projectScreenshot;
+                if (screenshotUrl) {
+                    projectDialogScreenshot.src = screenshotUrl;
+                    projectDialogScreenshot.alt = `${projectDialogTitle.textContent} screenshot`;
+                    projectDialogScreenshot.hidden = false;
+                    screenshotPlaceholder.hidden = true;
+                } else {
+                    projectDialogScreenshot.removeAttribute("src");
+                    projectDialogScreenshot.alt = "";
+                    projectDialogScreenshot.hidden = true;
+                    screenshotPlaceholder.hidden = false;
+                }
+
+                projectDialog.showModal();
+            });
+        });
+
+        closeProjectDialog.addEventListener("click", () => projectDialog.close());
+        projectDialog.addEventListener("click", (event) => {
+            if (event.target === projectDialog) projectDialog.close();
+        });
+        projectDialog.addEventListener("close", () => {
+            if (lastProjectTrigger) lastProjectTrigger.focus();
+        });
+    }
 });
