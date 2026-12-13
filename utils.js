@@ -86,7 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
         let lastProjectTrigger = null;
 
         document.querySelectorAll(".project-card").forEach((card) => {
-            card.addEventListener("click", () => {
+            card.addEventListener("click", (event) => {
+                event.preventDefault();
                 lastProjectTrigger = card;
                 projectDialogTitle.textContent = card.querySelector("h3").textContent;
                 projectDialogType.textContent = card.querySelector(".project-type").textContent;
