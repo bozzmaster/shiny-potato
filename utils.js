@@ -109,6 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 projectDialog.showModal();
             });
+            card.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    card.click();
+                }
+            });
         });
 
         closeProjectDialog.addEventListener("click", () => projectDialog.close());
