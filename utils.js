@@ -1,34 +1,75 @@
-let mode = true;
+// Portfolio content tabs and theme toggle.
+document.addEventListener("DOMContentLoaded", () => {
+    const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+    const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const modeSwitch = document.getElementById("modeSwitch");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-const alternateColors = {
-    '--primary-text': '#E3EAF0',
-    '--secondary-text': '#A6BAC4',
-    '--accent': '#B9A0E8',
-    '--primary-bg': '#0b1318',
-    '--secondary-bg': '#152229',
-    '--border-color': '#354B50'
-};
+    function activateTab(selectedButton, moveFocus = false) {
+        const panelId = selectedButton.getAttribute("aria-controls");
 
-function switchMode() {
-    mode = !mode;
-    const root = document.documentElement;
-
-    if (mode) {
-        Object.keys(alternateColors).forEach((color) => {
-            root.style.removeProperty(color);
+        tabButtons.forEach((button) => {
+            const isSelected = button === selectedButton;
+            button.setAttribute("aria-selected", String(isSelected));
+            button.tabIndex = isSelected ? 0 : -1;
         });
-    } else {
-        Object.entries(alternateColors).forEach(([color, value]) => {
-            root.style.setProperty(color, value);
+
+        tabPanels.forEach((panel) => {
+            panel.hidden = panel.id !== panelId;
+        });
+
+        if (moveFocus) {
+            selectedButton.focus();
+        }
+    }
+
+    tabButtons.forEach((button, index) => {
+        button.addEventListener("click", () => activateTab(button));
+
+        button.addEventListener("keydown", (event) => {
+            let nextIndex = index;
+
+            if (event.key === "ArrowRight") {
+                nextIndex = (index + 1) % tabButtons.length;
+            } else if (event.key === "ArrowLeft") {
+                nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+            } else if (event.key === "Home") {
+                nextIndex = 0;
+            } else if (event.key === "End") {
+                nextIndex = tabButtons.length - 1;
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            activateTab(tabButtons[nextIndex], true);
+        });
+    });
+
+    // Start on the Intro tab.
+    const initialTab = document.querySelector('[role="tab"][aria-selected="true"]');
+    if (initialTab) activateTab(initialTab);
+
+    // The dark palette is the default. The button switches to the light palette.
+    if (modeSwitch) {
+        modeSwitch.addEventListener("click", () => {
+            const isLight = document.documentElement.dataset.theme !== "light";
+
+            if (isLight) {
+                document.documentElement.dataset.theme = "light";
+                modeSwitch.setAttribute("aria-pressed", "true");
+                modeSwitch.setAttribute("aria-label", "Switch to dark mode");
+                modeSwitch.querySelector(".theme-toggle-label").textContent = "Dark mode";
+                modeSwitch.querySelector(".theme-toggle-icon").textContent = "☾";
+                if (themeMeta) themeMeta.setAttribute("content", "#EDF4EF");
+            } else {
+                delete document.documentElement.dataset.theme;
+                modeSwitch.setAttribute("aria-pressed", "false");
+                modeSwitch.setAttribute("aria-label", "Switch to light mode");
+                modeSwitch.querySelector(".theme-toggle-label").textContent = "Light mode";
+                modeSwitch.querySelector(".theme-toggle-icon").textContent = "☼";
+                if (themeMeta) themeMeta.setAttribute("content", "#09090F");
+            }
         });
     }
-}
-
-window.onload = function() {
-    const modeSwitch = document.getElementById("modeSwitch");
-
-    modeSwitch.addEventListener("click", (event) => {
-        switchMode();
-        modeSwitch.setAttribute("aria-pressed", String(!mode));
-    })
-}
+});
